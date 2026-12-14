@@ -1,0 +1,94 @@
+{
+  "runs": [
+    {
+      "id": "HRSCD_seed42",
+      "dataset": "HRSCD",
+      "seed": 42,
+      "threshold_logit": -1.2,
+      "F1_percent": 45.918779951264334,
+      "IoU_percent": 29.801672508256765,
+      "NTQ_FPR_percent": 0.35267365284455127,
+      "exact_empty_percent": 90.38461538461539
+    },
+    {
+      "id": "HRSCD_seed43",
+      "dataset": "HRSCD",
+      "seed": 43,
+      "threshold_logit": -0.5,
+      "F1_percent": 44.486661387381524,
+      "IoU_percent": 28.6063320497738,
+      "NTQ_FPR_percent": 0.9401981647198017,
+      "exact_empty_percent": 62.17948717948718
+    },
+    {
+      "id": "HRSCD_seed44",
+      "dataset": "HRSCD",
+      "seed": 44,
+      "threshold_logit": 0.3,
+      "F1_percent": 46.16809667948846,
+      "IoU_percent": 30.01204322900276,
+      "NTQ_FPR_percent": 0.6757149329552283,
+      "exact_empty_percent": 71.7948717948718
+    },
+    {
+      "id": "Hi-UCD_seed42",
+      "dataset": "Hi-UCD",
+      "seed": 42,
+      "threshold_logit": 1.0,
+      "F1_percent": 33.31034239237688,
+      "IoU_percent": 19.983449162373397,
+      "NTQ_FPR_percent": 0.15876408104871007,
+      "exact_empty_percent": 90.43611323641927
+    },
+    {
+      "id": "Hi-UCD_seed43",
+      "dataset": "Hi-UCD",
+      "seed": 43,
+      "threshold_logit": -0.2,
+      "F1_percent": 32.896306973343236,
+      "IoU_percent": 19.686164301829933,
+      "NTQ_FPR_percent": 0.23116335763033785,
+      "exact_empty_percent": 53.40474368783473
+    },
+    {
+      "id": "Hi-UCD_seed44",
+      "dataset": "Hi-UCD",
+      "seed": 44,
+      "threshold_logit": -0.1,
+      "F1_percent": 29.775517321578,
+      "IoU_percent": 17.49191270275194,
+      "NTQ_FPR_percent": 0.13512346520164858,
+      "exact_empty_percent": 92.19586840091813
+    }
+  ],
+  "three_seed_summary": {
+    "HRSCD": {
+      "F1_percent": {
+        "mean": 45.52451267271144,
+        "sample_std": 0.9074090453532032
+      },
+      "IoU_percent": {
+        "mean": 29.473349262344442,
+        "sample_std": 0.7581906720654905
+      },
+      "NTQ_FPR_percent": {
+        "mean": 0.6561955835065271,
+        "sample_std": 0.2942482230460164
+      }
+    },
+    "Hi-UCD": {
+      "F1_percent": {
+        "mean": 31.994055562432706,
+        "sample_std": 1.9324311829026695
+      },
+      "IoU_percent": {
+        "mean": 19.053842055651756,
+        "sample_std": 1.3608130105435565
+      },
+      "NTQ_FPR_percent": {
+        "mean": 0.17501696796023217,
+        "sample_std": 0.05004030859364875
+      }
+    }
+  }
+}

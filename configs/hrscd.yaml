@@ -1,0 +1,64 @@
+model:
+  qwen_model_name: pretrained/Qwen3-VL-8B-Instruct
+  downsample_ratio: 0.5
+  use_custom_attn_mask: true
+  rule_logit_prior_strength_init: 0.1
+  sam2_path: third_party/sam2
+  sam2_config: configs/sam2.1/sam2.1_hiera_l.yaml
+  sam2_ckpt: pretrained/sam2.1_hiera_large.pt
+  sam2_use_coarse_dense_prompt: true
+  sam2_coarse_logit_alpha_init: 0.0
+  train_token_embeddings: true
+  rule_hidden_dim: 64
+data:
+  jsonl_path: benchmark/manifests/HRSCD/main_train_with_eval.jsonl
+  sam_image_size: 1024
+  mask_size: 512
+  max_samples: null
+  num_workers: 2
+  use_rule_mask: true
+  val_split: val
+  rule_metric_mode: distance
+  mask_labels: true
+  rule_backend: opencv
+  rule_backends:
+    42: opencv
+    43: scipy
+    44: opencv
+gradient_checkpointing: true
+dtype: bfloat16
+report_to: tensorboard
+eval_during_training: true
+checkpoint:
+  trainable_only: true
+  selection_metric: ciou
+  save_epoch_checkpoints: false
+lora:
+  enabled: true
+  r: 8
+  alpha: 16
+  dropout: 0.05
+  target_modules:
+  - q_proj
+  - v_proj
+loss:
+  lambda_ce: 1.0
+  lambda_bce: 2.0
+  lambda_dice: 0.5
+output_dir: outputs/HRSCD_seed42
+seed: 42
+training:
+  epochs: 30
+  batch_size: 4
+  gradient_accumulation_steps: 16
+  learning_rate: 0.0002
+  weight_decay: 0.0
+  betas:
+  - 0.9
+  - 0.95
+  warmup_steps: 200
+  max_grad_norm: 1.0
+  logging_steps: 10
+  eval_steps: 0
+  early_stopping_patience: 7
+  save_total_limit: 1

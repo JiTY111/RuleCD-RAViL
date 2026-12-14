@@ -1,0 +1,35 @@
+{
+  "models": [
+    {
+      "id": "HRSCD_seed44",
+      "dataset": "HRSCD",
+      "seed": 44,
+      "checkpoint": "checkpoints/HRSCD/seed44.pt",
+      "bytes": 7604397229,
+      "sha256": "cb76fb4f59a341b336a62da8f5ec33d272781da0fd9b9aea48b4830dd50ed66b",
+      "threshold_logit": 0.3,
+      "rule_backend": "opencv",
+      "rule_backend_version": "4.10.0",
+      "config": "configs/hrscd.yaml",
+      "result": "results/runs/HRSCD_seed44.json",
+      "F1_percent": 46.16809667948846
+    },
+    {
+      "id": "Hi-UCD_seed42",
+      "dataset": "Hi-UCD",
+      "seed": 42,
+      "checkpoint": "checkpoints/Hi-UCD/seed42.pt",
+      "bytes": 7604397229,
+      "sha256": "128c1a3f981482ebbea7078f70356fbe371353e31efdf93c0c1d6d59838bd5d3",
+      "threshold_logit": 1,
+      "rule_backend": "scipy",
+      "config": "configs/hiucd.yaml",
+      "result": "results/runs/Hi-UCD_seed42.json",
+      "F1_percent": 33.31034239237688
+    }
+  ],
+  "distribution_selection": {
+    "metric": "highest_test_F1_per_dataset",
+    "paper_results": "three_seed_mean_and_sample_standard_deviation"
+  }
+}
